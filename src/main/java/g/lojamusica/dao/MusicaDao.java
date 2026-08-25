@@ -153,7 +153,27 @@ public class MusicaDao {
         }
         return null;
     }
-   
+    public boolean editarPosicao(Musica m){
+    Connection conn = Conexao.getConexao(); 
+    String sql = "UPDATE musica SET idPosicao = ? WHERE idGlobal = ? ";
+    
+    try{
+        PreparedStatement pst = conn.prepareStatement(sql);
+        pst.setInt(1, m.getIdPosicao());
+        pst.setInt(2, m.getIdGlobal());
+        
+        pst.executeUpdate();
+        
+        pst.close();
+        conn.close();
+        
+        return true;
+    }catch(SQLException ex){
+        ex.printStackTrace();
+    }
+    
+    return false;
+}
    
   
     
