@@ -16,6 +16,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.HashSet;
 import java.util.List;
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 
 /**
@@ -23,6 +24,7 @@ import javax.swing.JOptionPane;
  * @author Jão
  */
 public class TelaCadastroAlbum extends javax.swing.JFrame {
+    DefaultListModel modeloListaAlbum = new DefaultListModel();
 private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> filtro;
     /**
      * Creates new form TelaCadastroAlbum
@@ -30,6 +32,7 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
     public TelaCadastroAlbum() {
         initComponents();
         preencherTabela();
+        listaMusicas.setModel(modeloListaAlbum);
     }
     
 
@@ -75,14 +78,13 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
         dadoCaminho = new javax.swing.JLabel();
         dadoAno = new javax.swing.JSpinner();
         jLabel4 = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        listaArtistas = new javax.swing.JList<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabelaMusicas = new javax.swing.JTable();
         jLabel5 = new javax.swing.JLabel();
         dadoPesquisaMusica = new javax.swing.JTextField();
-        btPesquisar = new javax.swing.JButton();
         btAddMusica = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        listaMusicas = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -303,8 +305,6 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
 
         jLabel4.setText("Ano:");
 
-        jScrollPane1.setViewportView(listaArtistas);
-
         tabelaMusicas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -315,20 +315,38 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
             new String [] {
                 "ID", "Posição", "Título", "Artista"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane2.setViewportView(tabelaMusicas);
 
         jLabel5.setText("Faixas que vão compor o álbum:");
 
+        dadoPesquisaMusica.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dadoPesquisaMusicaActionPerformed(evt);
+            }
+        });
         dadoPesquisaMusica.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 dadoPesquisaMusicaKeyReleased(evt);
             }
         });
 
-        btPesquisar.setText("pesquisar");
-
         btAddMusica.setText("+");
+        btAddMusica.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btAddMusicaActionPerformed(evt);
+            }
+        });
+
+        jScrollPane3.setViewportView(listaMusicas);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -360,23 +378,15 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
                                     .addComponent(dadoArtista, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(dadoNome, javax.swing.GroupLayout.Alignment.LEADING))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(dadoCaminho)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(btPesquisar)
-                                        .addGap(0, 0, Short.MAX_VALUE))))
+                                .addComponent(dadoCaminho))
+                            .addComponent(btCadastrar)
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(btCadastrar)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(btAddMusica)))
-                                .addGap(0, 91, Short.MAX_VALUE)))))
-                .addGap(27, 27, 27))
+                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 437, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btAddMusica)
+                                .addGap(18, 18, 18)
+                                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(188, 188, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -384,44 +394,44 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(compUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(48, 48, 48)
+                .addGap(53, 53, 53)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(nomeMusica1)
-                            .addComponent(dadoNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(nomeMusica2)
-                            .addComponent(dadoArtista, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(dadoTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(dadoCapa)
-                            .addComponent(jLabel3)
-                            .addComponent(dadoCaminho)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(nomeMusica1)
+                    .addComponent(dadoNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(nomeMusica2)
+                    .addComponent(dadoArtista, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(dadoTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(dadoCapa)
+                    .addComponent(jLabel3)
+                    .addComponent(dadoCaminho))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(dadoAno, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(dadoPesquisaMusica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btPesquisar))
+                .addComponent(dadoPesquisaMusica, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 10, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5))
                         .addGap(30, 30, 30))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(98, 98, 98)
-                        .addComponent(btAddMusica)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(98, 98, 98)
+                                .addComponent(btAddMusica))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(44, 44, 44)
+                                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addComponent(btCadastrar)
                 .addGap(59, 59, 59))
@@ -437,9 +447,7 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 55, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -537,6 +545,41 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
         }
     }//GEN-LAST:event_dadoPesquisaMusicaKeyReleased
 
+    private void dadoPesquisaMusicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dadoPesquisaMusicaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dadoPesquisaMusicaActionPerformed
+
+    private void btAddMusicaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btAddMusicaActionPerformed
+       
+        
+        MusicaDao dao = new MusicaDao();
+        int linha = tabelaMusicas.getSelectedRow();
+       
+       if (linha!= -1){//verifica se algo foi digitado
+           int linhaReal = tabelaMusicas.convertColumnIndexToModel(linha);
+           int iddaqui = (int) tabelaMusicas.getModel().getValueAt(linhaReal, 0);
+           String titulo = tabelaMusicas.getModel().getValueAt(linhaReal, 1).toString();
+           
+           modeloListaAlbum.addElement(iddaqui + "-" + titulo);
+           try{
+               int idMusica = (int) tabelaMusicas.getValueAt(linha, 0);
+               //pega o número que o usuário digitou na posição
+               int novaPosicao = Integer.parseInt(tabelaMusicas.getValueAt(linha, 2).toString());
+               Musica m = new Musica();
+               m.setIdGlobal(idMusica);
+               m.setIdPosicao(novaPosicao);
+               
+               if(dao.editarPosicao(m)){
+                   
+               }
+              
+              
+           }catch(NumberFormatException e){
+               javax.swing.JOptionPane.showMessageDialog(this, "Erro");
+           }
+       }
+    }//GEN-LAST:event_btAddMusicaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -618,7 +661,6 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
     private javax.swing.JButton btInicio;
     private javax.swing.JButton btModoAleatorio;
     private javax.swing.JButton btPausar;
-    private javax.swing.JButton btPesquisar;
     private javax.swing.JButton btPlaylist;
     private javax.swing.JButton btVoltar;
     private javax.swing.JLabel compUsuario;
@@ -640,10 +682,10 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JSlider jSlider1;
-    private javax.swing.JList<Artista> listaArtistas;
+    private javax.swing.JList<String> listaMusicas;
     private javax.swing.JLabel nomeMusica;
     private javax.swing.JLabel nomeMusica1;
     private javax.swing.JLabel nomeMusica2;
