@@ -40,7 +40,11 @@ public class MusicaDao {
             pst.setInt(3, m.getDuracao());
             pst.setInt(4, m.getPreviaIn());
             pst.setInt(5, m.getPreviaOut());
-            pst.setString(6, m.getCanva());
+            if (m.getCanva() == null || m.getCanva().isEmpty()) {
+                pst.setString(6, ""); 
+            } else {
+                pst.setString(6, m.getCanva());
+            }
             
             
             //executar a instrução no banco
@@ -134,12 +138,12 @@ public class MusicaDao {
                 //só para imprimir o retorno - desnecessároia
                 System.out.println("Id - " + rs.getInt("idGlobal"));
                 System.out.println("Título - " + rs.getString("titulo"));
-                System.out.println("Artista - " + rs.getString("idArtista"));
+                
                 
                 //tratar o retorno do SQL para montar objetos e add na lista
                 Musica m = new Musica();
-                m.setIdGlobal(rs.getInt(1));
-                m.setTitulo(rs.getString(2));
+                m.setIdGlobal(rs.getInt("idGlobal"));
+                m.setTitulo(rs.getString("titulo"));
                 List<Artista> artistasDestaMusica = buscarArtistasDaMusica(m.getIdGlobal(), conn);
                 m.setArtistas(artistasDestaMusica); 
                 
