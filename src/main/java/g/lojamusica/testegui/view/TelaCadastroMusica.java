@@ -48,7 +48,6 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -86,7 +85,7 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
         dadoCaminho = new javax.swing.JLabel();
         dadoPreviaOut = new javax.swing.JSpinner();
         dadoPreviaIn = new javax.swing.JSpinner();
-        dadoCamCanva = new javax.swing.JLabel();
+        dadoCanva = new javax.swing.JLabel();
         addArtista = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         txtCadastrar = new javax.swing.JLabel();
@@ -96,17 +95,6 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1641, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 889, Short.MAX_VALUE)
-        );
 
         jPanel2.setBackground(new java.awt.Color(51, 51, 51));
 
@@ -396,7 +384,7 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addComponent(btAddCanva)
                                         .addGap(18, 18, 18)
-                                        .addComponent(dadoCamCanva))
+                                        .addComponent(dadoCanva))
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addGap(65, 65, 65)
                                         .addComponent(jLabel2))
@@ -484,7 +472,7 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtTitulo5)
                     .addComponent(btAddCanva)
-                    .addComponent(dadoCamCanva))
+                    .addComponent(dadoCanva))
                 .addGap(90, 90, 90)
                 .addComponent(btCadastrar)
                 .addContainerGap(25, Short.MAX_VALUE))
@@ -494,22 +482,11 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 1000, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(352, 352, 352)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 1000, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 28, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -549,12 +526,12 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
         Musica m = new Musica();
         //declaração de diretórios
         File arquivoOrigem = new File(dadoCaminho.getText());
-        File arquivoOrigemCanva = new File(dadoCamCanva.getText());
+        
         String pasta = "musicas";
-        String pastaCanva = "canvas";
+        
         
         File diretorio = new File(pasta);
-        File diretorioCanva = new File(pastaCanva);
+        
         //para pegar o título
         m.setTitulo(dadoTitulo.getText());
        //pegar o artista no combobox e jogar numa tabela
@@ -568,10 +545,10 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
             diretorio.mkdir();
         }
         
-        
-         
         Path origem = arquivoOrigem.toPath();
         Path destino = Paths.get(pasta + "/" + arquivoOrigem.getName());
+         
+        
             //copia o arquivo para uma pasta
         try {
             
@@ -592,25 +569,26 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
     int outpre = (int) dadoPreviaOut.getValue();
         m.setPreviaIn(inpre);
         m.setPreviaOut(outpre);
+        //mexer com canva
+        String textoCanva = dadoCanva.getText().trim();//para o canva ser opcional
         
-        Path origemCanva = arquivoOrigemCanva.toPath();
-        Path destinoCanva = Paths.get(pastaCanva + "/" + arquivoOrigemCanva.getName());
-            //copia o arquivo para uma pasta
+        if(textoCanva.isEmpty()){
+            File arquivoOrigemCanva = new File(dadoCanva.getText());
             
-            if (!diretorioCanva.exists()) {
-            boolean criou = diretorioCanva.mkdirs();
-            System.out.println("A pasta canvas foi criada agora? " + criou); 
-        }
-
-        // 2. A BLINDAGEM: Verifica se o arquivo físico realmente existe antes de tentar copiar
-        if (!arquivoOrigemCanva.exists()) {
-            javax.swing.JOptionPane.showMessageDialog(this, 
-                "Erro: O arquivo '" + arquivoOrigemCanva.getName() + "' não foi encontrado no seu computador!\nVerifique se o caminho está correto.");
-            return; // O return aborta o salvamento para que o sistema não salve a música pela metade no banco!
-        }
-
-        // 3. Se passou pela segurança, faz a cópia tranquilamente!
-        try {
+            if(!arquivoOrigemCanva.exists()){
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro: O arquivo Canva não foi encontrado!\nVerifique o caminho ou deixe o campo em branco se não quiser adicionar.");
+                return;
+            }
+            String pastaCanva = "canvas";
+            File diretorioCanva = new File(pastaCanva);
+            
+            if(!diretorioCanva.exists()){
+                diretorioCanva.mkdirs();
+            }
+            Path origemCanva = arquivoOrigemCanva.toPath();
+            Path destinoCanva = Paths.get(pastaCanva + "/" + arquivoOrigemCanva.getName());
+            
+            try {
             System.out.println("TENTANDO COPIAR CANVA...");
             System.out.println("De: " + origemCanva.toString());
             System.out.println("Para: " + destinoCanva.toString());
@@ -625,6 +603,11 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
             System.out.println("Erro inesperado ao copiar o Canva.");
             ex.printStackTrace();
         }
+        }
+        
+            
+            
+           
         dao.inserir(m);
         JOptionPane.showMessageDialog(null,"Música cadastrada com sucesso!");
         
@@ -646,7 +629,7 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
             // Pega o endereço em texto (String) de onde esse arquivo está no PC
             String caminho = arquivoCanva.getAbsolutePath();
             
-            dadoCamCanva.setText(caminho);
+            dadoCanva.setText(caminho);
         }
     }//GEN-LAST:event_btAddCanvaActionPerformed
 
@@ -742,8 +725,8 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
     private javax.swing.JButton btPlaylist;
     private javax.swing.JButton btVoltar;
     private javax.swing.JComboBox<Artista> dadoArtista;
-    private javax.swing.JLabel dadoCamCanva;
     private javax.swing.JLabel dadoCaminho;
+    private javax.swing.JLabel dadoCanva;
     private javax.swing.JSpinner dadoPreviaIn;
     private javax.swing.JSpinner dadoPreviaOut;
     private javax.swing.JTextField dadoTitulo;
@@ -753,7 +736,6 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
