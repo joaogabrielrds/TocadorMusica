@@ -45,7 +45,7 @@ public class AlbumDao {
             java.sql.ResultSet rs = pst.getGeneratedKeys();
         int idAlbumGerado = 0;
         if (rs.next()) {
-            idAlbumGerado = rs.getInt(1); 
+            idAlbumGerado = rs.getInt(1);
         }
         
         
