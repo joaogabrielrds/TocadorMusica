@@ -54,7 +54,7 @@ public class AlbumDao {
         
         
         
-        String sqlPonte = "INSERT INTO musica_album(idAlbum, idAGlobal) VALUES (?, ?);";
+        String sqlPonte = "INSERT INTO musica_album(idAlbum, idGlobal) VALUES (?, ?);";
         PreparedStatement pstPonte = conn.prepareStatement(sqlPonte);
         
         for (Musica m : a.getFaixas()) {
