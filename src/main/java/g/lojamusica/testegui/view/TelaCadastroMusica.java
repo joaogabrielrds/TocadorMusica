@@ -281,6 +281,12 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
         txtTitulo.setForeground(new java.awt.Color(255, 255, 255));
         txtTitulo.setText("Título");
 
+        dadoArtista.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dadoArtistaActionPerformed(evt);
+            }
+        });
+
         txtTitulo1.setForeground(new java.awt.Color(255, 255, 255));
         txtTitulo1.setText("Artista");
 
@@ -660,6 +666,10 @@ public class TelaCadastroMusica extends javax.swing.JFrame {
     private void txtCadastrarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtCadastrarMouseExited
         txtCadastrar.setForeground(new java.awt.Color(153,153,255,255));
     }//GEN-LAST:event_txtCadastrarMouseExited
+
+    private void dadoArtistaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dadoArtistaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dadoArtistaActionPerformed
 
     /**
      * @param args the command line arguments
