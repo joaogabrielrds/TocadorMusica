@@ -91,8 +91,8 @@ public class MusicaDao {
         
         // O INNER JOIN cruza as informações da tabela ponte com a tabela de artistas
         String sql = "SELECT a.idArtista, a.nome FROM artista a "
-                   + "INNER JOIN musica_artista ma ON a.idArtista = ma.id_artista "
-                   + "WHERE ma.id_musica = ?";
+                   + "INNER JOIN musica_artista ma ON a.idArtista = ma.idArtista "
+                   + "WHERE ma.idGlobal = ?";
                    
         try {
             PreparedStatement pst = conn.prepareStatement(sql);
