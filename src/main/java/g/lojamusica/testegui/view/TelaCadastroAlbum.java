@@ -8,6 +8,7 @@ import g.lojamusica.Album;
 import g.lojamusica.Artista;
 import g.lojamusica.Musica;
 import g.lojamusica.dao.AlbumDao;
+import g.lojamusica.dao.ArtistaDao;
 import g.lojamusica.dao.MusicaDao;
 import java.io.File;
 import java.nio.file.Files;
@@ -34,6 +35,7 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
     public TelaCadastroAlbum() {
         initComponents();
         preencherTabela();
+        ArtistaCombobox();
         listaMusicas.setModel(modeloListaAlbum);
     }
     
@@ -477,7 +479,9 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
         File diretorio = new File(pasta);
         Path origem = arquivoOrigemCapa.toPath();
         Path destino = Paths.get(pasta + "/" + arquivoOrigemCapa.getName());
-        
+        if(!diretorio.exists()){
+                diretorio.mkdirs();
+            }
         try{
             Files.copy(origem, destino, StandardCopyOption.REPLACE_EXISTING);
             String novoCaminhoBanco = destino.toString();
@@ -568,26 +572,31 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
        
        if (linha!= -1){//verifica se algo foi digitado
            int linhaReal = tabelaMusicas.convertRowIndexToModel(linha);
-           int iddaqui = (int) tabelaMusicas.getModel().getValueAt(linhaReal, 1);
+           int iddaqui = Integer.parseInt(tabelaMusicas.getModel().getValueAt(linhaReal, 1).toString());
            String titulo = tabelaMusicas.getModel().getValueAt(linhaReal, 2).toString();
            
-           modeloListaAlbum.addElement(iddaqui + "-" + titulo);
-           listaIdsSelecionados.add(iddaqui);
+           
+           
            try{
                
                //pega o número que o usuário digitou na posição
-               int novaPosicao = Integer.parseInt(tabelaMusicas.getValueAt(linha, 2).toString());
+               int novaPosicao = Integer.parseInt(tabelaMusicas.getValueAt(linha, 1).toString());
                Musica m = new Musica();
+               if(novaPosicao>0){
                m.setIdGlobal(iddaqui);
                m.setIdPosicao(novaPosicao);
+               modeloListaAlbum.addElement(iddaqui + "-" + titulo);
+           listaIdsSelecionados.add(iddaqui);
                
                if(dao.editarPosicao(m)){
                    System.out.println("Posição salva no banco!");
                }
-              
+               }else{
+                   JOptionPane.showMessageDialog(this, "A posição não pode ser menor que 1!");
+               }
               
            }catch(NumberFormatException e){
-               javax.swing.JOptionPane.showMessageDialog(this, "Erro");
+               System.out.println("erro");
            }
        }
       
@@ -655,7 +664,7 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
             // das colunas que você configurou no NetBeans (Ex: 0 = ID, 1 = Título, 2 = Artistas)
             modelo.addRow(new Object[]{
                 m.getIdGlobal(),       // Coluna ID
-                m.getIdPosicao(),// Coluna Duração (Se tiver na sua JTable)
+                m.getIdPosicao(),// Coluna posição
                 m.getTitulo(),         // Coluna Título
                 textoArtistas         // Coluna Artista (Agora em texto corrido!)
                 
@@ -663,6 +672,16 @@ private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel> fi
             });
         }
     }
+    private void ArtistaCombobox(){
+    dadoArtista.removeAllItems();
+    
+    ArtistaDao dao = new ArtistaDao();
+    List<Artista> listadeartistas = dao.listarTodos();
+    
+    for (Artista a : listadeartistas){
+        dadoArtista.addItem(a);
+    }
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel albumMusica;
